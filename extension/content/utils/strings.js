@@ -13,12 +13,12 @@
      */
     S.decodeEntities = function decodeEntities(s) {
         return s
-            .replace(/&#(\d+);/g, function (_, c) { return String.fromCharCode(+c); })
             .replace(/&amp;/g, '&')
             .replace(/&lt;/g, '<')
             .replace(/&gt;/g, '>')
             .replace(/&quot;/g, '"')
             .replace(/&apos;/g, "'")
-            .replace(/&nbsp;/g, ' ');
+            .replace(/&nbsp;/g, ' ')
+            .replace(/&#(\d+);/g, function (_, c) { return String.fromCharCode(+c); });
     };
 })();
